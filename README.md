@@ -15,7 +15,7 @@ WordPress admin tool for removing empty and orphaned post metadata with a chosen
 ## Install and use
 
 1. Back up your database and try on staging.
-2. Download this repository, extract it into `wp-content/plugins/custom-fields-cleaner/`, then activate **Custom Fields Cleaner**.
+2. Download [`custom-fields-cleaner.zip`](https://github.com/DcBexter/custom-fields-cleaner/releases/latest/download/custom-fields-cleaner.zip), upload it under **Plugins → Add Plugin → Upload Plugin**, then activate **Custom Fields Cleaner**.
 3. Open **Tools → Custom Fields Cleaner** as an administrator.
 4. Enter a field prefix of at least 3 bytes, such as `CF_`. Matching is case insensitive; `_` and `%` are literal characters.
 5. Choose **Orphans only**, **Empty only** or **Clean all**, then **Check** to preview.
@@ -41,9 +41,16 @@ Run tests only against a throwaway database: fixtures deliberately create and de
 Checks cover deletion scope, preserved values, filters, nonce/capability checks, escaped output, cache invalidation, concurrent edits from another database connection, restored parents and database errors.
 
 Renovate updates GitHub Actions and CI service images. All update PRs, including major and security updates, may auto-merge only after required CI passes.
-Dependabot handles available security updates. These workflows do not publish plugin releases or deploy WordPress sites.
+Dependabot handles available security updates.
 CodeQL scans GitHub Actions workflows on PRs, master pushes and weekly; PHP is not supported by CodeQL. PHP syntax and behavior are covered by the WordPress integration matrix above.
-Replace plugin files manually to update; GitHub is not a WordPress automatic-update source.
+
+New versions appear under **Dashboard → Updates** like those of any other plugin, and WordPress can install them automatically. This works from version 1.6.0 on; install that one by hand.
+
+To release, set `Version` in `cf-cleaner.php` and push a matching tag, for example `v1.6.0`. GitHub Actions builds the ZIP and publishes it.
+
+## 1.6.0
+
+- Updates through WordPress from GitHub releases.
 
 ## 1.5.1
 

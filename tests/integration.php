@@ -200,4 +200,26 @@ cf_test( is_wp_error( cf_cleaner_clean( 'CF_', '3' ) ), 'Database failure must n
 $wpdb->postmeta = $old_table;
 $wpdb->suppress_errors( $old_suppress );
 
+// Updates: WordPress must offer a newer GitHub release and ignore the installed version and broken answers.
+$plugin = 'custom-fields-cleaner/cf-cleaner.php';
+$offered = function ( $status, $body ) use ( $plugin ) {
+	$answer = function ( $pre, $args, $url ) use ( $status, $body ) {
+		if ( str_contains( $url, 'api.github.com' ) ) {
+			return array( 'headers' => array(), 'body' => $body, 'response' => array( 'code' => $status, 'message' => '' ), 'cookies' => array() );
+		}
+		return array( 'headers' => array(), 'body' => '{"plugins":[],"translations":[],"no_update":[]}', 'response' => array( 'code' => 200, 'message' => '' ), 'cookies' => array() );
+	};
+	add_filter( 'pre_http_request', $answer, 10, 3 );
+	delete_site_transient( 'update_plugins' );
+	wp_update_plugins();
+	remove_filter( 'pre_http_request', $answer, 10 );
+	return get_site_transient( 'update_plugins' )->response[ $plugin ] ?? null;
+};
+$update = $offered( 200, '{"tag_name":"v99.0.0"}' );
+cf_test( $update && $update->new_version === '99.0.0' && str_ends_with( $update->package, '/releases/download/v99.0.0/custom-fields-cleaner.zip' ), 'Newer release must be offered' );
+cf_test( null === $offered( 200, '{"tag_name":"v' . get_plugin_data( WP_PLUGIN_DIR . '/' . $plugin )['Version'] . '"}' ), 'Installed version must not be offered' );
+foreach ( array( array( 404, '{}' ), array( 200, 'not json' ), array( 200, '{"tag_name":"v99.0.0/../x"}' ) ) as $case ) {
+	cf_test( null === $offered( ...$case ), 'Unusable GitHub answer must be ignored' );
+}
+
 echo 'PASS: WordPress ' . get_bloginfo( 'version' ) . ' / PHP ' . PHP_VERSION . " — prefix scope, literal wildcards, filters, preservation, nonce, capabilities, preview, escaping, cache, atomic concurrent edits/restored parents and database failures.\n";
