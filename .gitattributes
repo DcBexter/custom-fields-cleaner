@@ -4,3 +4,5 @@ tests export-ignore
 renovate.json export-ignore
 SECURITY.md export-ignore
 cf-cleaner-screenshot.png export-ignore
+/CONTRIBUTING.md export-ignore
+/CONTRIBUTING.md export-ignore
