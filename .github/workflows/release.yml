@@ -18,7 +18,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Tag matches the plugin version
-        run: grep -qE "^ +Version: ${GITHUB_REF_NAME#v}\s*$" cf-cleaner.php
+        run: |
+          grep -qE "^ +Version: ${GITHUB_REF_NAME#v}\s*$" cf-cleaner.php
       - name: Package
         run: git archive --prefix=custom-fields-cleaner/ -o custom-fields-cleaner.zip HEAD
       - name: Publish
