@@ -1,14 +1,17 @@
-# Custom Fields Cleaner
+<h1 align="center">Custom Fields Cleaner</h1>
 
-[![Version](https://img.shields.io/github/v/release/DcBexter/custom-fields-cleaner?label=Version)](../../releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/DcBexter/custom-fields-cleaner/ci.yml?branch=master&label=Build)](../../actions/workflows/ci.yml)
-[![Security](https://img.shields.io/github/actions/workflow/status/DcBexter/custom-fields-cleaner/codeql.yml?branch=master&label=Security)](../../actions/workflows/codeql.yml)
-[![Downloads](https://img.shields.io/github/downloads/DcBexter/custom-fields-cleaner/total?label=Downloads)](../../releases)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/DcBexter)
+<p align="center">
+<a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/DcBexter/custom-fields-cleaner?label=Version" alt="Version"></a>
+<a href="../../actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DcBexter/custom-fields-cleaner/ci.yml?branch=master&amp;label=Build" alt="Build"></a>
+<a href="../../actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/DcBexter/custom-fields-cleaner/codeql.yml?branch=master&amp;label=Security" alt="Security"></a>
+<a href="../../releases"><img src="https://img.shields.io/github/downloads/DcBexter/custom-fields-cleaner/total?label=Downloads" alt="Downloads"></a>
+<a href="https://ko-fi.com/DcBexter"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&amp;logoColor=white" alt="Ko-fi"></a>
+</p>
 
-**WordPress plugin that removes empty and orphaned custom fields**
+<p align="center"><b>WordPress plugin that removes empty and orphaned custom fields</b><br>
+Works with or without ACF</p>
 
-It shows what it found first and deletes only after you confirm. Works with or without ACF.
+It shows what it found first and deletes only after you confirm.
 
 ## Install
 
