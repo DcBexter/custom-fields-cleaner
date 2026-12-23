@@ -1,5 +1,9 @@
 # Custom Fields Cleaner
 
+[![Build](https://img.shields.io/github/actions/workflow/status/DcBexter/custom-fields-cleaner/ci.yml?branch=master&label=Build)](../../actions/workflows/ci.yml)
+[![Security](https://img.shields.io/github/actions/workflow/status/DcBexter/custom-fields-cleaner/codeql.yml?branch=master&label=Security)](../../actions/workflows/codeql.yml)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/DcBexter)
+
 WordPress admin tool for removing empty and orphaned post metadata with a chosen field-name prefix. No ACF dependency.
 
 ## Compatibility
