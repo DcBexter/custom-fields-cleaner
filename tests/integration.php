@@ -215,11 +215,31 @@ $offered = function ( $status, $body ) use ( $plugin ) {
 	remove_filter( 'pre_http_request', $answer, 10 );
 	return get_site_transient( 'update_plugins' )->response[ $plugin ] ?? null;
 };
-$update = $offered( 200, '{"tag_name":"v99.0.0"}' );
+$installed = get_plugin_data( WP_PLUGIN_DIR . '/' . $plugin )['Version'];
+$update = $offered( 200, '[{"tag_name":"v99.0.0"}]' );
 cf_test( $update && $update->new_version === '99.0.0' && str_ends_with( $update->package, '/releases/download/v99.0.0/custom-fields-cleaner.zip' ), 'Newer release must be offered' );
-cf_test( null === $offered( 200, '{"tag_name":"v' . get_plugin_data( WP_PLUGIN_DIR . '/' . $plugin )['Version'] . '"}' ), 'Installed version must not be offered' );
-foreach ( array( array( 404, '{}' ), array( 200, 'not json' ), array( 200, '{"tag_name":"v99.0.0/../x"}' ) ) as $case ) {
+cf_test( null === $offered( 200, '[{"tag_name":"v' . $installed . '"}]' ), 'Installed version must not be offered' );
+foreach ( array( array( 404, '{}' ), array( 200, 'not json' ), array( 200, '{"message":"x"}' ), array( 200, '[{"tag_name":"v99.0.0/../x"}]' ), array( 200, '[{"tag_name":"v99.0.0","prerelease":true}]' ) ) as $case ) {
 	cf_test( null === $offered( ...$case ), 'Unusable GitHub answer must be ignored' );
 }
+
+// The details window shows the changes above the installed version only, newest first, and no foreign HTML.
+require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+$details = function ( $releases ) {
+	$answer = fn() => array( 'headers' => array(), 'body' => wp_json_encode( $releases ), 'response' => array( 'code' => 200, 'message' => '' ), 'cookies' => array() );
+	add_filter( 'pre_http_request', $answer );
+	$info = plugins_api( 'plugin_information', array( 'slug' => 'custom-fields-cleaner' ) );
+	remove_filter( 'pre_http_request', $answer );
+	return $info;
+};
+$releases = array(
+	array( 'tag_name' => 'v' . $installed, 'body' => '- old' ),
+	array( 'tag_name' => 'v99.0.0', 'body' => "- **Fast:** first\r\n- <script>x</script>" ),
+	array( 'tag_name' => 'v99.1.0', 'body' => '- second' ),
+);
+$info = $details( $releases );
+cf_test( '99.1.0' === $info->version && '<h4>99.1.0</h4><ul><li>second</li></ul><h4>99.0.0</h4><ul><li><strong>Fast:</strong> first</li><li>&lt;script&gt;x&lt;/script&gt;</li></ul>' === $info->sections['changelog'], 'Details must list the changes since the installed version' );
+cf_test( str_contains( $details( array( $releases[0] ) )->sections['changelog'], 'newest version' ), 'Details without an update must say so' );
+cf_test( is_wp_error( $details( array() ) ), 'Details without an answer must be an error' );
 
 echo 'PASS: WordPress ' . get_bloginfo( 'version' ) . ' / PHP ' . PHP_VERSION . " — prefix scope, literal wildcards, filters, preservation, nonce, capabilities, preview, escaping, cache, atomic concurrent edits/restored parents and database failures.\n";

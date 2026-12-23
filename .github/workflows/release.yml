@@ -20,9 +20,14 @@ jobs:
       - name: Tag matches the plugin version
         run: |
           grep -qE "^ +Version: ${GITHUB_REF_NAME#v}\s*$" cf-cleaner.php
+      # Users see these notes on the release page and in WordPress.
+      - name: Changelog has an entry
+        run: |
+          awk -v h="## ${GITHUB_REF_NAME#v}" '$0 == h { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
       - name: Package
         run: git archive --prefix=custom-fields-cleaner/ -o custom-fields-cleaner.zip HEAD
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" custom-fields-cleaner.zip --verify-tag --title "Custom Fields Cleaner $GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" custom-fields-cleaner.zip --verify-tag --title "Custom Fields Cleaner $GITHUB_REF_NAME" --notes-file notes.md

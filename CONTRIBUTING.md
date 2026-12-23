@@ -14,7 +14,7 @@ Renovate updates GitHub Actions and CI service images. All update PRs, including
 Dependabot handles available security updates.
 CodeQL scans GitHub Actions workflows on PRs, master pushes and weekly; PHP is not supported by CodeQL. PHP syntax and behavior are covered by the WordPress integration matrix above.
 
-To release, set `Version` in `cf-cleaner.php` and push a matching tag, for example `v1.6.0`. GitHub Actions builds the ZIP and publishes it.
+To release, set `Version` in `cf-cleaner.php`, describe the changes for users under `## X.Y.Z` in `CHANGELOG.md` (one line per change; the release page and WordPress show them, without an entry the release fails), and push a matching tag, for example `v1.6.0`. GitHub Actions builds the ZIP and publishes it.
 
 ## Behavior
 

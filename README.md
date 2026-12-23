@@ -15,7 +15,7 @@ It shows what it found first and deletes only after you confirm. Works with or w
 1. Download [custom-fields-cleaner.zip](https://github.com/DcBexter/custom-fields-cleaner/releases/latest/download/custom-fields-cleaner.zip).
 2. In WordPress, open **Plugins → Add Plugin → Upload Plugin**, choose the file and activate the plugin.
 
-New versions then appear under **Dashboard → Updates**, like those of any other plugin. If you have version 1.5.1 or older, install the current one by hand once.
+New versions then appear under **Dashboard → Updates**, like those of any other plugin. **View details** shows what is new. If you have version 1.5.1 or older, install the current one by hand once.
 
 ## How to use it
 
