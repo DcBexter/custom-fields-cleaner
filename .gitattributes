@@ -1,0 +1,6 @@
+# Not part of the plugin download
+.* export-ignore
+tests export-ignore
+renovate.json export-ignore
+SECURITY.md export-ignore
+cf-cleaner-screenshot.png export-ignore

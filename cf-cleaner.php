@@ -3,9 +3,10 @@
   Plugin Name: Custom Fields Cleaner
   Plugin URI: https://github.com/DcBexter/custom-fields-cleaner
   Description: Remove empty and orphaned Custom Field entries.
-  Version: 1.5.1
+  Version: 1.6.0
   Requires at least: 7.1
   Requires PHP: 8.2
+  Update URI: https://github.com/DcBexter/custom-fields-cleaner
   License: MIT
   Text Domain: cf_cleaner
   Author: DcBexter
@@ -29,6 +30,26 @@ function cf_cleaner_admin_menu(): void {
 }
 
 add_action( 'admin_menu', 'cf_cleaner_admin_menu' );
+
+// WordPress asks this for plugins whose "Update URI" points to github.com and compares the versions itself.
+function cf_cleaner_latest_release( $update, $plugin_data, $plugin_file ) {
+	if ( plugin_basename( __FILE__ ) !== $plugin_file ) {
+		return $update;
+	}
+	$response = wp_safe_remote_get( 'https://api.github.com/repos/DcBexter/custom-fields-cleaner/releases/latest', array( 'timeout' => 10 ) );
+	$release  = json_decode( wp_remote_retrieve_body( $response ), true );
+	if ( 200 !== wp_remote_retrieve_response_code( $response ) || ! preg_match( '/^v(\d+\.\d+\.\d+)$/D', $release['tag_name'] ?? '', $match ) ) {
+		return $update;
+	}
+	return array(
+		'slug'    => 'custom-fields-cleaner',
+		'version' => $match[1],
+		'url'     => 'https://github.com/DcBexter/custom-fields-cleaner/releases',
+		'package' => 'https://github.com/DcBexter/custom-fields-cleaner/releases/download/' . $match[0] . '/custom-fields-cleaner.zip',
+	);
+}
+
+add_filter( 'update_plugins_github.com', 'cf_cleaner_latest_release', 10, 3 );
 
 function cf_cleaner_render_page(): void {
 	require __DIR__ . '/cf-cleaner-admin.php';
