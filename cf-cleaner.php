@@ -3,7 +3,7 @@
   Plugin Name: Custom Fields Cleaner
   Plugin URI: https://github.com/DcBexter/custom-fields-cleaner
   Description: Remove empty and orphaned Custom Field entries.
-  Version: 1.6.0
+  Version: 1.6.1
   Requires at least: 7.1
   Requires PHP: 8.2
   Update URI: https://github.com/DcBexter/custom-fields-cleaner
