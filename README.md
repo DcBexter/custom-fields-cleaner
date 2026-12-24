@@ -41,4 +41,4 @@ New versions then appear under **Dashboard → Updates**, like those of any othe
 
 ---
 
-[MIT License](LICENSE.txt) · [Changes](https://github.com/DcBexter/custom-fields-cleaner/releases) · [Report a problem](https://github.com/DcBexter/custom-fields-cleaner/issues) · [For developers](https://github.com/DcBexter/custom-fields-cleaner/blob/master/CONTRIBUTING.md)
+[MIT License](LICENSE.txt) · [Changes](https://github.com/DcBexter/custom-fields-cleaner/releases) · [Report a problem](https://github.com/DcBexter/custom-fields-cleaner/issues) · [For developers](https://github.com/DcBexter/custom-fields-cleaner/blob/master/CONTRIBUTING.md) · [More software](https://dcbexter.github.io/en/)
