@@ -46,9 +46,14 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: mysqli
-          tools: wp-cli
           coverage: none
           ini-values: memory_limit=512M
+      # setup-php only warns when this download fails, and the tests then stop with "wp: command not found".
+      - name: Install WP-CLI
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/wp" https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          sudo install -m 755 "$RUNNER_TEMP/wp" /usr/local/bin/wp
+          wp --version
       - name: PHP syntax
         run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
       - name: Latest stable WordPress integration
